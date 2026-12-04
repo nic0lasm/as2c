@@ -5,6 +5,11 @@ Les heures des sauvegardes sont en heure UTC (heure française moins 2 h en ét�
 
 ---
 
+## 04/12/2026 — Google Analytics et bandeau cookies mis en pause
+- Demande : retirer le bandeau cookies pour l'instant.
+- Sans bandeau, Analytics ne peut pas être chargé de façon conforme (CNIL) : il est donc en pause. Pour le réactiver, remettre `G-8H3BT4S537` dans `GA_ID` (`www/assets/js/main.js`) et augmenter `main.js?v=`.
+- Fichiers du site modifiés : `www/assets/js/main.js`, version passée à `main.js?v=7` dans les 187 pages.
+
 ## 04/12/2026 — Activation de Google Analytics (ID G-8H3BT4S537)
 - Demande : activer la mesure d'audience pour Léa (référencement).
 - Fichiers du site modifiés : `www/assets/js/main.js` (identifiant GA4 renseigné : le bandeau cookies s'affiche), version passée à `main.js?v=6` dans les 187 pages.
