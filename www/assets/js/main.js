@@ -248,7 +248,7 @@
   // visiteur clique sur « Accepter » (règles CNIL). Tant que GA_ID vaut
   // la valeur d'exemple, rien ne s'affiche et rien n'est chargé.
   // -----------------------------------------------------------------
-  var GA_ID = 'G-XXXXXXXXXX';
+  var GA_ID = 'G-8H3BT4S537';
   var CHOIX_CLE = 'as2c-cookies';
   var gaActif = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
 

@@ -5,6 +5,10 @@ Les heures des sauvegardes sont en heure UTC (heure française moins 2 h en ét�
 
 ---
 
+## 04/12/2026 — Activation de Google Analytics (ID G-8H3BT4S537)
+- Demande : activer la mesure d'audience pour Léa (référencement).
+- Fichiers du site modifiés : `www/assets/js/main.js` (identifiant GA4 renseigné : le bandeau cookies s'affiche), version passée à `main.js?v=6` dans les 187 pages.
+
 ## 04/12/2026 — Mesure d'audience Google Analytics avec bandeau cookies (préparé, pas encore en ligne)
 - Demande : donner à Léa (référencement) l'accès aux statistiques du site.
 - Google Analytics 4 se charge uniquement si le visiteur clique « Accepter » sur un bandeau (règles CNIL). Tant que l'identifiant `G-…` n'est pas renseigné dans `main.js` (`GA_ID`), rien ne s'affiche.
