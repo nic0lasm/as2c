@@ -5,6 +5,12 @@ Les heures des sauvegardes sont en heure UTC (heure française moins 2 h en ét�
 
 ---
 
+## 04/12/2026 — Google Analytics actif sans bandeau cookies
+- Demande : retirer le bandeau cookies pour l'instant tout en gardant les statistiques (choix de Nico, en attendant l'avis de Sébastien ; non conforme CNIL).
+- `www/assets/js/main.js` : `GA_ID = G-8H3BT4S537`, `DEMANDER_ACCORD = false` (repasser à `true` remet le bandeau). Lien « Cookies » du pied de page masqué.
+- `www/politique-confidentialite.html` : paragraphe cookies adapté (mesure d'audience, comment s'y opposer).
+- Version passée à `main.js?v=8` dans les 187 pages.
+
 ## 04/12/2026 — Google Analytics et bandeau cookies mis en pause
 - Demande : retirer le bandeau cookies pour l'instant.
 - Sans bandeau, Analytics ne peut pas être chargé de façon conforme (CNIL) : il est donc en pause. Pour le réactiver, remettre `G-8H3BT4S537` dans `GA_ID` (`www/assets/js/main.js`) et augmenter `main.js?v=`.

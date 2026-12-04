@@ -244,11 +244,13 @@
   }
 
   // -----------------------------------------------------------------
-  // MESURE D'AUDIENCE : Google Analytics 4, chargé UNIQUEMENT si le
-  // visiteur clique sur « Accepter » (règles CNIL). Tant que GA_ID vaut
-  // la valeur d'exemple, rien ne s'affiche et rien n'est chargé.
+  // MESURE D'AUDIENCE : Google Analytics 4.
+  // DEMANDER_ACCORD = true  : bandeau Accepter/Refuser, GA chargé après accord (conforme CNIL).
+  // DEMANDER_ACCORD = false : GA chargé pour tous, sans bandeau (choix du 04/12/2026, non conforme CNIL).
+  // Tant que GA_ID vaut la valeur d'exemple, rien n'est chargé.
   // -----------------------------------------------------------------
-  var GA_ID = 'G-XXXXXXXXXX'; // ID réel : G-8H3BT4S537 (en pause le 04/12/2026)
+  var GA_ID = 'G-8H3BT4S537';
+  var DEMANDER_ACCORD = false;
   var CHOIX_CLE = 'as2c-cookies';
   var gaActif = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
 
@@ -313,7 +315,10 @@
     });
     document.body.appendChild(b);
   }
-  if (gaActif) {
+  if (gaActif && !DEMANDER_ACCORD) {
+    chargerGA();
+    document.querySelectorAll('[data-cookies]').forEach(function (l) { l.hidden = true; });
+  } else if (gaActif) {
     var choix = lireChoix();
     if (choix === 'oui') chargerGA();
     else if (choix === null) afficherBandeau();
