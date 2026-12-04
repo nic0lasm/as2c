@@ -5,6 +5,11 @@ Les heures des sauvegardes sont en heure UTC (heure française moins 2 h en ét�
 
 ---
 
+## 04/12/2026 — Mesure d'audience Google Analytics avec bandeau cookies (préparé, pas encore en ligne)
+- Demande : donner à Léa (référencement) l'accès aux statistiques du site.
+- Google Analytics 4 se charge uniquement si le visiteur clique « Accepter » sur un bandeau (règles CNIL). Tant que l'identifiant `G-…` n'est pas renseigné dans `main.js` (`GA_ID`), rien ne s'affiche.
+- Fichiers du site modifiés : `www/assets/js/main.js` (bandeau + chargement GA), `www/assets/css/style.css` (style du bandeau), `www/.htaccess` (sécurité : autorise Google Analytics), `www/politique-confidentialite.html` (paragraphe cookies), lien « Cookies » ajouté au bas des 187 pages, versions passées à `style.css?v=6` et `main.js?v=5`.
+
 ## 03/11/2026 — « offert » devient « gratuit », « Sébastien » devient « le cabinet »
 - Demande : dans les textes de prise de rendez-vous, remplacer « offert » par « gratuit » et « Sébastien » par « le cabinet ».
 - Fichiers du site modifiés : `www/contact.html` (texte sous le titre), `www/index.html` (encadré « Prêt à parler de votre projet ? » et carte sur la photo).

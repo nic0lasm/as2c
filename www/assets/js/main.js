@@ -243,4 +243,86 @@
     }
   }
 
+  // -----------------------------------------------------------------
+  // MESURE D'AUDIENCE : Google Analytics 4, chargé UNIQUEMENT si le
+  // visiteur clique sur « Accepter » (règles CNIL). Tant que GA_ID vaut
+  // la valeur d'exemple, rien ne s'affiche et rien n'est chargé.
+  // -----------------------------------------------------------------
+  var GA_ID = 'G-XXXXXXXXXX';
+  var CHOIX_CLE = 'as2c-cookies';
+  var gaActif = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
+
+  function lireChoix() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CHOIX_CLE));
+      if (c && c.expire > Date.now()) return c.valeur;
+    } catch (e) {}
+    return null;
+  }
+  function ecrireChoix(valeur) {
+    // Accord gardé 13 mois, refus gardé 6 mois (recommandations CNIL)
+    var mois = valeur === 'oui' ? 13 : 6;
+    try {
+      localStorage.setItem(CHOIX_CLE, JSON.stringify({ valeur: valeur, expire: Date.now() + mois * 30 * 86400000 }));
+    } catch (e) {}
+  }
+  function chargerGA() {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function effacerCookiesGA() {
+    var hote = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var nom = c.split('=')[0].trim();
+      if (/^_ga/.test(nom)) {
+        ['', '.' + hote, location.hostname].forEach(function (d) {
+          document.cookie = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+  function afficherBandeau() {
+    if (document.querySelector('.cookie-banner')) return;
+    var b = document.createElement('div');
+    b.className = 'cookie-banner';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Cookies de mesure d’audience');
+    b.innerHTML =
+      '<p>Nous aimerions mesurer la fréquentation du site avec Google Analytics afin de l’améliorer. ' +
+      'Ces cookies ne sont déposés qu’avec votre accord. ' +
+      '<a href="politique-confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<div class="cookie-banner-actions">' +
+      '<button type="button" class="btn btn-outline" data-choix="non">Refuser</button>' +
+      '<button type="button" class="btn btn-primary" data-choix="oui">Accepter</button>' +
+      '</div>';
+    b.addEventListener('click', function (e) {
+      var v = e.target.getAttribute('data-choix');
+      if (!v) return;
+      var avant = lireChoix();
+      ecrireChoix(v);
+      b.remove();
+      if (v === 'oui') chargerGA();
+      else if (avant === 'oui') { effacerCookiesGA(); location.reload(); }
+    });
+    document.body.appendChild(b);
+  }
+  if (gaActif) {
+    var choix = lireChoix();
+    if (choix === 'oui') chargerGA();
+    else if (choix === null) afficherBandeau();
+    document.addEventListener('click', function (e) {
+      var lien = e.target.closest && e.target.closest('[data-cookies]');
+      if (lien) { e.preventDefault(); afficherBandeau(); }
+    });
+  } else {
+    document.querySelectorAll('[data-cookies]').forEach(function (l) { l.hidden = true; });
+  }
+
 })();
