@@ -246,11 +246,11 @@
   // -----------------------------------------------------------------
   // MESURE D'AUDIENCE : Google Analytics 4.
   // DEMANDER_ACCORD = true  : bandeau Accepter/Refuser, GA chargé après accord (conforme CNIL).
-  // DEMANDER_ACCORD = false : GA chargé pour tous, sans bandeau (choix du 04/12/2026, non conforme CNIL).
+  // DEMANDER_ACCORD = false : GA chargé pour tous, sans bandeau (non conforme CNIL).
   // Tant que GA_ID vaut la valeur d'exemple, rien n'est chargé.
   // -----------------------------------------------------------------
   var GA_ID = 'G-8H3BT4S537';
-  var DEMANDER_ACCORD = false;
+  var DEMANDER_ACCORD = true;
   var CHOIX_CLE = 'as2c-cookies';
   var gaActif = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
 
@@ -297,12 +297,11 @@
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', 'Cookies de mesure d’audience');
     b.innerHTML =
-      '<p>Nous aimerions mesurer la fréquentation du site avec Google Analytics afin de l’améliorer. ' +
-      'Ces cookies ne sont déposés qu’avec votre accord. ' +
+      '<p>Ce site utilise des cookies de mesure d\u2019audience. ' +
       '<a href="politique-confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="cookie-banner-actions">' +
-      '<button type="button" class="btn btn-outline" data-choix="non">Refuser</button>' +
-      '<button type="button" class="btn btn-primary" data-choix="oui">Accepter</button>' +
+      '<button type="button" data-choix="non">Refuser</button>' +
+      '<button type="button" data-choix="oui">Accepter</button>' +
       '</div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute('data-choix');

@@ -5,6 +5,10 @@ Les heures des sauvegardes sont en heure UTC (heure française moins 2 h en ét�
 
 ---
 
+## 07/12/2026 — Bandeau cookies activé (accord de Sébastien)
+- Demande : mettre en place le bandeau cookies, sobre. Google Analytics ne se charge plus qu'après « Accepter » (conforme CNIL).
+- Fichiers du site modifiés : `www/assets/js/main.js` (`DEMANDER_ACCORD = true`, texte du bandeau raccourci), `www/assets/css/style.css` (bandeau en fine barre en bas de page), `www/politique-confidentialite.html` (paragraphe cookies), lien « Cookies » du pied de page de nouveau visible ; versions `style.css?v=7` et `main.js?v=9` dans les 187 pages.
+
 ## 04/12/2026 — Google Analytics actif sans bandeau cookies
 - Demande : retirer le bandeau cookies pour l'instant tout en gardant les statistiques (choix de Nico, en attendant l'avis de Sébastien ; non conforme CNIL).
 - `www/assets/js/main.js` : `GA_ID = G-8H3BT4S537`, `DEMANDER_ACCORD = false` (repasser à `true` remet le bandeau). Lien « Cookies » du pied de page masqué.
